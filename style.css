@@ -22,13 +22,6 @@ body {
   background-color: #80ced6;
   border-radius: 20px;
   padding: 40px;
-  /* position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  margin: auto; */
-
   text-align: center;
 }
 
@@ -41,7 +34,7 @@ button {
   font-weight: bold;
   border: none;
   width: 172px;
-  height: 79px;
+  height: 54px;
   text-align: center;
   margin: 10px;
   cursor: pointer;
