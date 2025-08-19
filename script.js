@@ -1,62 +1,126 @@
 function add(a, b) {
-  return a + b;
+
+  result = a + b;
+  return result;
 }
 
 function substract(a, b) {
-  return a - b;
+  result = a - b;
+  return result;
 }
 
 function multiply(a, b) {
-  return a - b;
+  return result = a * b;
 }
 function divide(a, b) {
-  return a - b;
+  if (b === 0) {
+
+    alert("It's 0 you dumb potato");
+    return result;
+  }
+  return result = a / b;
 }
 
 let num1 = "";
 let num2 = "";
-let operator;
-
+let operator = "";
+let equal = false;
+let a = 0;
+let b = 0;
+let result = 0;
 const numbers = document.querySelectorAll(".number");
-const operatorBtn = document.querySelectorAll(".operator");
-console.log(numbers);
 
-// numbers.addEventListener("click", (num1,num2) => {
-// num1 = numbers.
-// });
-function operate(num1, num2, operator) {
+function operate() {
+  a = parseInt(num1);
+  b = parseInt(num2);
   switch (operator) {
     case "+":
-      add(num1, num2);
+      console.log(add(a, b));
       break;
     case "-":
-      substract(num1, num2);
+      console.log(substract(a, b));
       break;
     case "*":
-      multiply(num1, num2);
+      console.log(multiply(a, b));
       break;
     case "/":
-      divide(num1, num2);
+      console.log(divide(a, b));
   }
+  input.value = result;
+  operator = "";
+  num1 = "";
+  num2 = "";
+  value = "";
+  equal = false;
+
 }
-console.log
-let num;
 
-function display() {
-  const input = document.getElementById("textbox");
+let value;
 
-  const buttons = document.querySelectorAll("button");
-  buttons.forEach((button) => {
-    button.addEventListener("click", () => {
-      num=button.innerText;
-      input.value= num;
 
-    });
+const input = document.getElementById("textbox");
+
+const numBtn = document.querySelectorAll(".number");
+numBtn.forEach((button) => {
+  button.addEventListener("click", () => {
+    value = button.innerText;
+
+    if (num1 === "" || operator === "") {
+      result = 0;
+      num1 += value;
+      input.value = num1;
+    }
+
+    else if (num2 === "" || equal === false) {
+      num2 += value;
+      input.value = num2;
+    }
+    console.log(num1);
+    console.log(num2);
+
+
+
   });
+});
 
-}
 
-// function assignValue(){
-//   if(num1==="")
-// }
-display();
+const operatorBtn = document.querySelectorAll(".operator");
+operatorBtn.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    let t = btn.innerText;
+    input.value = t;
+    console.log(t);
+    if (t === "=") {
+      equal = true;
+      operate();
+
+    }
+
+    if (operator === "" & t != "=" & num1 === "") {
+      num1 = JSON.stringify(result);
+    }
+    if (operator === "" & t != "=" & num1 != "") {
+      operator = t;
+      console.log(`operator:${operator}`);
+    }
+
+
+  });
+});
+
+const clearBtn = document.getElementById("clear");
+clearBtn.addEventListener("click", () => {
+  input.value = "";
+  operator = "";
+  num1 = "";
+  num2 = "";
+  value = "";
+  equal = false;
+});
+
+
+
+
+
+
+
