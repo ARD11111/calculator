@@ -1,5 +1,4 @@
 function add(a, b) {
-
   result = a + b;
   return result;
 }
@@ -14,7 +13,6 @@ function multiply(a, b) {
 }
 function divide(a, b) {
   if (b === 0) {
-
     alert("It's 0 you dumb potato");
     return result;
   }
@@ -62,7 +60,6 @@ const decimal = document.getElementById("decimal");
 decimal.addEventListener("click", makeDecimal);
 function makeDecimal() {
   if (value != "") {
-
     if (parseFloat(input.value) % 1 === 0) {
       getNum(".");
       console.log(`decimal clicked: vlaue = ${value}`);
@@ -90,7 +87,6 @@ function operate() {
   }
   console.log(`Result:${result}`)
   if (result % 1 != 0) {
-
     result = Math.round(result * 100) / 100;
   }
   input.value = result;
@@ -103,14 +99,7 @@ function operate() {
 }
 
 
-
-
 const input = document.getElementById("textbox");
-
-
-
-
-
 
 const operatorBtn = document.querySelectorAll(".operator");
 operatorBtn.forEach((btn) => {
@@ -125,7 +114,6 @@ function assignOperator(placeholder) {
   if (placeholder === "=" || placeholder ==="Enter") {
     equal = true;
     operate();
-
   }
 
   if (operator === "" && placeholder != "=" && num1 === "") {
